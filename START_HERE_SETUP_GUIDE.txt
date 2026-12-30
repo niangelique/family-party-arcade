@@ -1,0 +1,33 @@
+============================================================
+FAMILY PARTY ARCADE — ZERO-CODING SETUP RECIPE (15-20 MINS)
+============================================================
+
+You don't need to code or install anything on your computer!
+Just 3 free accounts: Supabase (database), GitHub (file upload), Vercel (website host).
+
+STEP 1: SET UP THE DATABASE ON SUPABASE (5 MINS)
+1. Go to https://supabase.com and sign up (free).
+2. Click "New Project", name it "family-arcade", set any password, pick Singapore region, and click "Create new project". Wait ~2 minutes.
+3. On the left sidebar, click "SQL Editor" -> "New query".
+4. Open `supabase/migrations/001_initial_schema.sql`, copy ALL the text inside, paste it into Supabase, and click "Run".
+5. OPTIONAL: Do the same with `supabase/migrations/002_optional_sample_songs.sql` to load 12 ready-to-play OPM & English songs!
+6. Go to "Project Settings" (gear icon) -> "API". Keep this tab open for Step 3!
+
+STEP 2: UPLOAD THIS FOLDER TO GITHUB (3 MINS)
+1. Go to https://github.com and sign up / log in (free).
+2. Click "+" at top right -> "New repository", name it `family-party-arcade`, click "Create repository".
+3. Click "uploading an existing file".
+4. Open the unzipped `family-party-arcade` folder, select ALL items INSIDE it (`package.json`, `src`, `supabase`, etc.), and drag-and-drop them into GitHub.
+5. Click the green "Commit changes" button.
+
+STEP 3: LAUNCH LIVE ON VERCEL (5 MINS)
+1. Go to https://vercel.com -> "Sign Up" -> "Continue with GitHub".
+2. Click "Add New..." -> "Project" -> Import `family-party-arcade`.
+3. Expand "Environment Variables" and paste these 6 pairs:
+   NEXT_PUBLIC_SUPABASE_URL      = (your Supabase Project URL)
+   NEXT_PUBLIC_SUPABASE_ANON_KEY = (your Supabase anon public key)
+   SUPABASE_SERVICE_ROLE_KEY     = (your Supabase service_role secret key)
+   HOST_USERNAME                 = sky
+   HOST_PASSWORD                 = sunsun
+   SESSION_SECRET                = my-super-secret-family-reunion-key-2026
+4. Click "Deploy"! Wait ~2 minutes and click your live website link!
